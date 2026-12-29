@@ -1,0 +1,1614 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nevadainbre.github.io/local_python/2026-12/pandas-exploration/">
+      
+      
+        <link rel="prev" href="../dictionaries/">
+      
+      
+        <link rel="next" href="../plotting-matplotlib/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/university-logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+    
+    
+      
+        <title>6. Data Exploration with Pandas - Nevada Bioinformatics Center - Local Python Workshop</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#module-6-data-exploration-with-pandas" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Nevada Bioinformatics Center - Local Python Workshop" class="md-header__button md-logo" aria-label="Nevada Bioinformatics Center - Local Python Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Nevada Bioinformatics Center - Local Python Workshop
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Data Exploration with Pandas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NevadaINBRE/local_python" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/local_python
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Nevada Bioinformatics Center - Local Python Workshop" class="md-nav__button md-logo" aria-label="Nevada Bioinformatics Center - Local Python Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    Nevada Bioinformatics Center - Local Python Workshop
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NevadaINBRE/local_python" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/local_python
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workspace-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Workspace Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conditionals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Conditionals & Logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Loops & Comprehensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dictionaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Dictionaries & Lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data Exploration with Pandas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data Exploration with Pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-download-inspect-the-spotify-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Download &amp; Inspect the Spotify Dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-loading-preparing-the-dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Loading &amp; Preparing the DataFrame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-casting-column-data-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Casting Column Data Types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Casting Column Data Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-61-convert-columns-to-string-using-a-for-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.1: Convert Columns to String Using a for Loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-missing-values-conditional-row-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Missing Values &amp; Conditional Row Filtering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Missing Values &amp; Conditional Row Filtering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checking-missing-values-with-isna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking Missing Values with isna()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtering-rows-with-boolean-masks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtering Rows with Boolean Masks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exercise-62-filter-the-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.2: Filter the Dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exercise-63-count-songs-20-years-old-optional-self-paced" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.3: Count Songs 20+ Years Old (Optional / Self-Paced)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-unique-values-sorting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Unique Values &amp; Sorting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Unique Values &amp; Sorting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unique-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unique Values
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unique Values">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sorting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sorting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sorting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-65-sort-the-dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.5: Sort the DataFrame
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-descriptive-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Descriptive Statistics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Descriptive Statistics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-66" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-grouping-aggregating-groupby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Grouping &amp; Aggregating (groupby)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Grouping &amp; Aggregating (groupby)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-67-artist-release-span" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.7: Artist Release Span
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bonus-counting-songs-per-artist-with-a-for-loop-optional-self-paced" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonus: Counting Songs per Artist with a for Loop (Optional / Self-Paced)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plotting-matplotlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Plotting with Matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plotting-seaborn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Plotting with Seaborn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file-io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Reading & Writing Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gff3-parser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Building a GFF3 Parser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extras (NumPy Axes & Broadcasting)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Quick Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrapup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop Wrap-up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-download-inspect-the-spotify-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Download &amp; Inspect the Spotify Dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-loading-preparing-the-dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Loading &amp; Preparing the DataFrame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-casting-column-data-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Casting Column Data Types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Casting Column Data Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-61-convert-columns-to-string-using-a-for-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.1: Convert Columns to String Using a for Loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-missing-values-conditional-row-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Missing Values &amp; Conditional Row Filtering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Missing Values &amp; Conditional Row Filtering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checking-missing-values-with-isna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking Missing Values with isna()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtering-rows-with-boolean-masks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtering Rows with Boolean Masks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exercise-62-filter-the-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.2: Filter the Dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exercise-63-count-songs-20-years-old-optional-self-paced" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.3: Count Songs 20+ Years Old (Optional / Self-Paced)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-unique-values-sorting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Unique Values &amp; Sorting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Unique Values &amp; Sorting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unique-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unique Values
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unique Values">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sorting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sorting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sorting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-65-sort-the-dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.5: Sort the DataFrame
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-descriptive-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Descriptive Statistics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Descriptive Statistics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-66" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-grouping-aggregating-groupby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Grouping &amp; Aggregating (groupby)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Grouping &amp; Aggregating (groupby)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-67-artist-release-span" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6.7: Artist Release Span
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bonus-counting-songs-per-artist-with-a-for-loop-optional-self-paced" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonus: Counting Songs per Artist with a for Loop (Optional / Self-Paced)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="module-6-data-exploration-with-pandas">Module 6: Data Exploration with Pandas</h1>
+<p><em>Estimated time: ~35 minutes</em></p>
+<p>Now that we have a solid foundation in conditionals, loops, functions, and dictionaries, let's download our Spotify 2023 dataset and explore it with <strong>Pandas</strong>.</p>
+<hr />
+<h2 id="1-download-inspect-the-spotify-dataset">1. Download &amp; Inspect the Spotify Dataset</h2>
+<p>Make sure your VS Code integrated terminal is inside <code>~/python_workshop</code> with <code>(python_workshop)</code> active, then download <code>spotify-2023-clean.csv</code>:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / Windows (WSL)</label><label for="__tabbed_1_2">macOS</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>wget<span class="w"> </span>https://nevadainbre.github.io/local_python/latest/data/spotify-2023-clean.csv
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span>-LO<span class="w"> </span>https://nevadainbre.github.io/local_python/latest/data/spotify-2023-clean.csv
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>You can also download it directly in your browser here: <a href="../data/spotify-2023-clean.csv">spotify-2023-clean.csv</a> (save it inside <code>~/python_workshop</code>).</p>
+<details class="note">
+<summary>Alternative Download (Google Drive Mirror)</summary>
+<p>If the workshop site mirror is unavailable, you can download from Google Drive instead:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Linux / Windows (WSL)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>wget<span class="w"> </span>--no-check-certificate<span class="w"> </span><span class="s1">&#39;https://docs.google.com/uc?export=download&amp;id=1hv66NjJSa98UUVsbEppZjtOCInmbbRES&#39;</span><span class="w"> </span>-O<span class="w"> </span>spotify-2023-clean.csv
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># macOS</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>curl<span class="w"> </span>-L<span class="w"> </span><span class="s1">&#39;https://docs.google.com/uc?export=download&amp;id=1hv66NjJSa98UUVsbEppZjtOCInmbbRES&#39;</span><span class="w"> </span>-o<span class="w"> </span>spotify-2023-clean.csv
+</code></pre></div>
+</details>
+<p>Verify the download in your terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ls<span class="w"> </span>-lh<span class="w"> </span>spotify-2023-clean.csv
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>head<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>spotify-2023-clean.csv
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>wc<span class="w"> </span>-l<span class="w"> </span>spotify-2023-clean.csv
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Task: Inspect the Raw CSV in VS Code</p>
+<p>In the left <strong>Explorer</strong> sidebar of VS Code, click <strong><code>spotify-2023-clean.csv</code></strong> to see what the raw comma-separated data looks like. Close the tab when you are done previewing it.</p>
+</div>
+<hr />
+<h2 id="2-loading-preparing-the-dataframe">2. Loading &amp; Preparing the DataFrame</h2>
+<p>Create a new file in <code>~/python_workshop</code> called <strong><code>06_pandas_exploration.py</code></strong> with the following setup block:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># 06_pandas_exploration.py</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1"># Terminal-friendly display settings (avoid flooding the terminal with 900+ rows)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">&quot;display.max_columns&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">&quot;display.max_rows&quot;</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">pd</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">float_format</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{:.1f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">spotify</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;spotify-2023-clean.csv&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data imported! Shape:&quot;</span><span class="p">,</span> <span class="n">spotify</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="c1"># Add a computed &#39;age&#39; column (years since release)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="n">current_year</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">year</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="n">spotify</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s2">&quot;age&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">current_year</span> <span class="o">-</span> <span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;released_year&quot;</span><span class="p">]</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="n">spotify</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">spotify</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</code></pre></div>
+<p>Run <code>python 06_pandas_exploration.py</code> in your terminal to confirm the columns, data types, and first 5 rows print cleanly.</p>
+<hr />
+<h2 id="3-casting-column-data-types">3. Casting Column Data Types</h2>
+<h3 id="exercise-61-convert-columns-to-string-using-a-for-loop">Exercise 6.1: Convert Columns to String Using a <code>for</code> Loop</h3>
+<p>Converting a single column like <code>mode</code> to Pandas' <code>'string'</code> dtype looks like:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;mode&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;mode&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;string&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>We also want to convert 3 other text columns in <code>spotify</code> from <code>object</code> to <code>'string'</code>:</p>
+<ul>
+<li><code>artist_name</code></li>
+<li><code>track_name</code></li>
+<li><code>key</code></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Task</p>
+<p>Add a <code>for</code> loop to your script that iterates over <code>col_names</code> and converts each column to <code>'string'</code>, then call <code>spotify.info()</code> to verify.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Skeleton code</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;mode&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;mode&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;string&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">col_names</span> <span class="o">=</span> <span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">for</span> <span class="o">...</span> <span class="ow">in</span> <span class="o">...</span><span class="p">:</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">spotify</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">spotify</span><span class="p">[</span><span class="o">...</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;string&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">spotify</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</code></pre></div>
+<details class="success">
+<summary>Example Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;mode&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;mode&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;string&quot;</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">col_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;artist_name&quot;</span><span class="p">,</span> <span class="s2">&quot;track_name&quot;</span><span class="p">,</span> <span class="s2">&quot;key&quot;</span><span class="p">]</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">col_names</span><span class="p">:</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">spotify</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">spotify</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;string&quot;</span><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">spotify</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</code></pre></div>
+</details>
+<hr />
+<h2 id="4-missing-values-conditional-row-filtering">4. Missing Values &amp; Conditional Row Filtering</h2>
+<h3 id="checking-missing-values-with-isna">Checking Missing Values with <code>isna()</code></h3>
+<p><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html"><code>pd.isna()</code></a> returns <code>True</code> for missing values (<code>NaN</code>) and <code>False</code> otherwise:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="s2">&quot;Python Crash Course&quot;</span><span class="p">))</span>  <span class="c1"># False</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">))</span>                 <span class="c1"># True</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">spotify</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>            <span class="c1"># count NaNs per column</span>
+</code></pre></div>
+<p>Why does <code>.sum()</code> work on <code>True</code> and <code>False</code> values? In Python, <code>True</code> equals <code>1</code> and <code>False</code> equals <code>0</code>, so <code>.sum()</code> counts how many <code>True</code> (<code>NaN</code>) values were found in each column!</p>
+<div class="admonition note">
+<p class="admonition-title">Handling Missing Values (<code>NaN</code>)</p>
+<p>Pandas supports missing values as <code>NaN</code>. Many functions (<code>mean</code>, <code>sum</code>, etc.) offer parameters controlling whether <code>NaN</code> values are ignored, treated as zero, or propagated, which is a decision you make based on your scientific question.</p>
+</div>
+<h3 id="filtering-rows-with-boolean-masks">Filtering Rows with Boolean Masks</h3>
+<p>Each column in a DataFrame holds values of a consistent type, while each row holds a mix of values across columns (strings, numbers, etc.). To filter rows in <code>pandas</code>, we create a boolean (<code>True</code>/<code>False</code>) mask and pass it into <code>spotify[...]</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Boolean Series (True where in_apple_playlists &gt; 50)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;in_apple_playlists&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">50</span><span class="p">)</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># Subset the DataFrame keeping all columns for matching rows</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">apple_subset</span> <span class="o">=</span> <span class="n">spotify</span><span class="p">[</span><span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;in_apple_playlists&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">50</span><span class="p">]</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">apple_subset</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Matching rows:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">apple_subset</span><span class="p">))</span>
+</code></pre></div>
+<h3 id="exercise-62-filter-the-dataset">Exercise 6.2: Filter the Dataset</h3>
+<p>Choose your own adventure! Pick a column and condition to filter <code>spotify</code> and print the matching rows (use <code>print(spotify.columns)</code> if you need a reminder of the column names).</p>
+<p>If you aren't sure where to start, filter <code>spotify</code> to find all tracks where <code>artist_name</code> is <code>'Queen'</code>.</p>
+<details class="success">
+<summary>Example Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">queen_songs</span> <span class="o">=</span> <span class="n">spotify</span><span class="p">[</span><span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;artist_name&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Queen&quot;</span><span class="p">]</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">queen_songs</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h3 id="exercise-63-count-songs-20-years-old-optional-self-paced">Exercise 6.3: Count Songs 20+ Years Old <em>(Optional / Self-Paced)</em></h3>
+<p>Using a <code>for</code> loop and an <code>if</code> statement, count how many songs in <code>spotify</code> are <strong>20 years old or older</strong> (<code>age &gt;= 20</code>) versus <strong>under 20 years old</strong>.</p>
+<details class="success">
+<summary>Example Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">over_20</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">under_20</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">for</span> <span class="n">song_age</span> <span class="ow">in</span> <span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">]:</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="k">if</span> <span class="n">song_age</span> <span class="o">&gt;=</span> <span class="mi">20</span><span class="p">:</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>        <span class="n">over_20</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>        <span class="n">under_20</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;# of songs 20+ years old:&quot;</span><span class="p">,</span> <span class="n">over_20</span><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;# of songs under 20 years old:&quot;</span><span class="p">,</span> <span class="n">under_20</span><span class="p">)</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Total # of songs:&quot;</span><span class="p">,</span> <span class="n">over_20</span> <span class="o">+</span> <span class="n">under_20</span><span class="p">)</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="c1"># Tip: In Pandas, you can also count this in one vectorized line!</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Vectorized count (age &gt;= 20):&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</code></pre></div>
+</details>
+<hr />
+<h2 id="5-unique-values-sorting">5. Unique Values &amp; Sorting</h2>
+<h3 id="unique-values">Unique Values</h3>
+<p>We don't have to scroll through the CSV by eye to see what values exist in a column. Pandas provides <a href="https://pandas.pydata.org/docs/reference/api/pandas.unique.html"><code>.unique()</code></a>, which returns unique values in order of first appearance (unsorted). More examples are also in this <a href="https://favtutor.com/blogs/pandas-unique-values-in-column">Pandas unique values guide</a>.</p>
+<h4 id="exercise-64">Exercise 6.4</h4>
+<p>Print the unique numbers contained in the <code>artist_count</code> column to see all collaboration sizes in the dataset.</p>
+<details class="success">
+<summary>Example Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Counts of artists:&quot;</span><span class="p">,</span> <span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;artist_count&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+</code></pre></div>
+</details>
+<h3 id="sorting">Sorting</h3>
+<p>Can you sort the unique <code>artist_count</code> values in ascending order?</p>
+<details class="tip">
+<summary>Hint</summary>
+<p>Pass the result of <code>.unique()</code> to <code>np.sort(...)</code> (<a href="https://numpy.org/doc/stable/reference/generated/numpy.sort.html">NumPy <code>sort</code></a>) or Python's built-in <code>sorted(...)</code>.</p>
+</details>
+<details class="success">
+<summary>Example Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sorted with np.sort:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;artist_count&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sorted with sorted():&quot;</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;artist_count&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
+</code></pre></div>
+</details>
+<h4 id="exercise-65-sort-the-dataframe">Exercise 6.5: Sort the DataFrame</h4>
+<p>You can sort an entire DataFrame using <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html"><code>sort_values()</code></a>. Sort <code>spotify</code> by <code>released_year</code> to find the oldest songs in the dataset! (Note: <code>ascending=True</code> is the default; set <code>ascending=False</code> for newest first.)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Skeleton code</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">sorted_year</span> <span class="o">=</span> <span class="n">spotify</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;...&quot;</span><span class="p">])</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">sorted_year</span><span class="p">[[</span><span class="s2">&quot;track_name&quot;</span><span class="p">,</span> <span class="s2">&quot;artist_name&quot;</span><span class="p">,</span> <span class="s2">&quot;released_year&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</code></pre></div>
+<details class="success">
+<summary>Example Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Surprising insight: Christmas classics still get huge streaming numbers!</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">sorted_year</span> <span class="o">=</span> <span class="n">spotify</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;released_year&quot;</span><span class="p">])</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">sorted_year</span><span class="p">[[</span><span class="s2">&quot;track_name&quot;</span><span class="p">,</span> <span class="s2">&quot;artist_name&quot;</span><span class="p">,</span> <span class="s2">&quot;released_year&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<hr />
+<h2 id="6-descriptive-statistics">6. Descriptive Statistics</h2>
+<h3 id="exercise-66">Exercise 6.6</h3>
+<p>Pandas provides <a href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html"><code>describe()</code></a> to compute counts, means, standard deviations, minimums, quartiles, and maximums across numerical columns.</p>
+<div class="admonition note">
+<p class="admonition-title">Task</p>
+<p>Print <code>spotify.describe()</code>, and also test <code>spotify.describe(include="all")</code> to include text/categorical columns (where non-applicable stats display <code>NaN</code>).</p>
+</div>
+<details class="success">
+<summary>Example Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">spotify</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">spotify</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<hr />
+<h2 id="7-grouping-aggregating-groupby">7. Grouping &amp; Aggregating (<code>groupby</code>)</h2>
+<p>To create custom summary tables grouped by categories, Pandas provides <a href="https://pandas.pydata.org/pandas-docs/stable/user_guide/groupby.html"><code>groupby()</code></a>. Think of grouping as splitting your DataFrame into <strong>buckets</strong> and running aggregate functions (<code>count</code>, <code>mean</code>, <code>sum</code>, <code>min</code>, <code>max</code>) on each bucket:</p>
+<ol>
+<li>Call <code>.groupby(...)</code> on one or more categorical columns (for example, <code>spotify.groupby("mode")</code>).</li>
+<li>Apply <code>.agg(...)</code> with a dictionary mapping <code>{column_name: aggregation_function}</code>.</li>
+</ol>
+<p>Here is an example computing the song count plus the mean and standard deviation of <code>bpm</code> per artist:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Summary statistics:&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">summary_stats</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">spotify</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;artist_name&quot;</span><span class="p">])</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">&quot;artist_name&quot;</span><span class="p">:</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="s2">&quot;bpm&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span> <span class="s2">&quot;std&quot;</span><span class="p">]})</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="p">)</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">summary_stats</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+</code></pre></div>
+<p>Notice <code>NaN</code> in <code>std</code> whenever an artist has a count of <code>1</code> song, because you cannot compute a standard deviation from a single observation! Including <code>count</code> alongside <code>std</code> is a great sanity check.</p>
+<h3 id="exercise-67-artist-release-span">Exercise 6.7: Artist Release Span</h3>
+<p>Starting from the <code>groupby</code> example above, group <code>spotify</code> by <code>artist_name</code> and aggregate:</p>
+<ul>
+<li><code>artist_name</code>: <code>'count'</code></li>
+<li><code>released_year</code>: <code>['min', 'max']</code></li>
+</ul>
+<p>Print the first 20 rows to see which artists released hits across multiple years versus one-hit wonders.</p>
+<details class="success">
+<summary>Example Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Summary statistics:&quot;</span><span class="p">)</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">summary_stats</span> <span class="o">=</span> <span class="n">spotify</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;artist_name&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="p">{</span><span class="s2">&quot;artist_name&quot;</span><span class="p">:</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="s2">&quot;released_year&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">]}</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="p">)</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">summary_stats</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h3 id="bonus-counting-songs-per-artist-with-a-for-loop-optional-self-paced">Bonus: Counting Songs per Artist with a <code>for</code> Loop <em>(Optional / Self-Paced)</em></h3>
+<p>Compare how <code>groupby()</code> works versus counting manually with a <code>for</code> loop and boolean filtering:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">nums</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="k">for</span> <span class="n">artist_name</span> <span class="ow">in</span> <span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;artist_name&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    <span class="n">artist_data</span> <span class="o">=</span> <span class="n">spotify</span><span class="p">[</span><span class="n">spotify</span><span class="p">[</span><span class="s2">&quot;artist_name&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">artist_name</span><span class="p">]</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    <span class="n">artist_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">artist_data</span><span class="p">)</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>    <span class="n">nums</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">artist_count</span><span class="p">)</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;# of songs for </span><span class="si">{</span><span class="n">artist_name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">artist_count</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Total # of songs in dataset:&quot;</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">nums</span><span class="p">))</span>
+</code></pre></div>
+<p>Next, let's visualize data by learning Matplotlib fundamentals in <a href="../plotting-matplotlib/">Module 7: Plotting with Matplotlib</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../dictionaries/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 5. Dictionaries &amp; Lambdas">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                5. Dictionaries & Lambdas
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../plotting-matplotlib/" class="md-footer__link md-footer__link--next" aria-label="Next: 7. Plotting with Matplotlib">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                7. Plotting with Matplotlib
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 University of Nevada, Reno
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "navigation.top", "navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1161 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nevadainbre.github.io/local_python/2026-12/installation/">
+      
+      
+        <link rel="prev" href="../prerequisites/">
+      
+      
+        <link rel="next" href="../workspace-setup/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/university-logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+    
+    
+      
+        <title>Software Installation - Nevada Bioinformatics Center - Local Python Workshop</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#software-installation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Nevada Bioinformatics Center - Local Python Workshop" class="md-header__button md-logo" aria-label="Nevada Bioinformatics Center - Local Python Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Nevada Bioinformatics Center - Local Python Workshop
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Software Installation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NevadaINBRE/local_python" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/local_python
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Nevada Bioinformatics Center - Local Python Workshop" class="md-nav__button md-logo" aria-label="Nevada Bioinformatics Center - Local Python Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    Nevada Bioinformatics Center - Local Python Workshop
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NevadaINBRE/local_python" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/local_python
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Installation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-windows-users-only-use-ubuntu-wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Windows Users Only: Use Ubuntu WSL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verify-miniforge-conda-create-the-workshop-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verify Miniforge Conda &amp; Create the Workshop Environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-install-configure-visual-studio-code-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Install &amp; Configure Visual Studio Code (VS Code)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Install &amp; Configure Visual Studio Code (VS Code)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-recommended-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Recommended Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connect-to-wsl-windows-users-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect to WSL (Windows Users Only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select-your-python_workshop-conda-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select Your python_workshop Conda Interpreter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-how-we-work-in-vs-code-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. How We Work in VS Code + Terminal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-verify-your-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Verify Your Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workspace-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Workspace Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conditionals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Conditionals & Logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Loops & Comprehensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dictionaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Dictionaries & Lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pandas-exploration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data Exploration with Pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plotting-matplotlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Plotting with Matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plotting-seaborn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Plotting with Seaborn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file-io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Reading & Writing Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gff3-parser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Building a GFF3 Parser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extras (NumPy Axes & Broadcasting)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Quick Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrapup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop Wrap-up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-windows-users-only-use-ubuntu-wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Windows Users Only: Use Ubuntu WSL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verify-miniforge-conda-create-the-workshop-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verify Miniforge Conda &amp; Create the Workshop Environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-install-configure-visual-studio-code-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Install &amp; Configure Visual Studio Code (VS Code)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Install &amp; Configure Visual Studio Code (VS Code)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-recommended-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Recommended Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connect-to-wsl-windows-users-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect to WSL (Windows Users Only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select-your-python_workshop-conda-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select Your python_workshop Conda Interpreter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-how-we-work-in-vs-code-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. How We Work in VS Code + Terminal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-verify-your-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Verify Your Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="software-installation">Software Installation</h1>
+<p>In this workshop, we run Python <strong>locally on your laptop</strong> using <strong>Conda (Miniforge)</strong>, <strong>Visual Studio Code (VS Code)</strong>, and the <strong>terminal</strong> instead of Google Colab. Please complete these setup steps <strong>before</strong> the workshop begins.</p>
+<div class="admonition note">
+<p class="admonition-title">Full Pre-Workshop Setup Guides</p>
+<p>If you have not yet installed WSL (Windows), Miniforge Conda, or VS Code, you can also reference our detailed <a href="https://nevadainbre.github.io/preworkshop/latest/">Nevada Bioinformatics Center Pre-Workshop Materials</a> for step-by-step screenshots and troubleshooting tips.</p>
+</div>
+<hr />
+<h2 id="0-windows-users-only-use-ubuntu-wsl">0. Windows Users Only: Use Ubuntu WSL</h2>
+<p>To ensure everyone uses consistent Linux command-line tools (<code>bash</code>, <code>curl</code>, <code>wget</code>, <code>gunzip</code>, and <code>python</code>), Windows users should install the <strong>Windows Subsystem for Linux (WSL)</strong> with Ubuntu.</p>
+<p>If you do not have WSL yet, open <strong>PowerShell</strong> (as Administrator) and run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span>
+</code></pre></div>
+<p>Restart your computer if prompted, finish creating your Ubuntu username and password, and launch the <strong>Ubuntu</strong> app from the Windows Start menu.</p>
+<div class="admonition tip">
+<p class="admonition-title">Use Ubuntu WSL for the Entire Workshop</p>
+<p>Windows users should run <strong>all</strong> terminal commands in this workshop inside the <strong>Ubuntu</strong> WSL terminal (or inside VS Code once connected to <strong>WSL: Ubuntu</strong>), not in PowerShell or Command Prompt.</p>
+</div>
+<hr />
+<h2 id="1-verify-miniforge-conda-create-the-workshop-environment">1. Verify Miniforge Conda &amp; Create the Workshop Environment</h2>
+<p>Because <strong>Miniforge</strong> includes Python and the <code>conda</code> package manager, you do <strong>not</strong> need a separate Python installer from <code>python.org</code> or the Microsoft Store.</p>
+<p>Open your terminal (<strong>Ubuntu</strong> on Windows, or <strong>Terminal</strong> on macOS/Linux). You should see <code>(base)</code> at the beginning of your prompt. Verify Conda is available:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>conda<span class="w"> </span>--version
+</code></pre></div>
+<p>Next, create a dedicated environment named <code>python_workshop</code> containing Python 3.12 and all packages needed for this workshop (<code>numpy</code>, <code>pandas</code>, <code>matplotlib</code>, and <code>seaborn</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>python_workshop<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>numpy<span class="w"> </span>pandas<span class="w"> </span>matplotlib<span class="w"> </span>seaborn<span class="w"> </span>-y
+</code></pre></div>
+<p>Activate the new environment:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>conda<span class="w"> </span>activate<span class="w"> </span>python_workshop
+</code></pre></div>
+<p>Your terminal prompt should now begin with <code>(python_workshop)</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Activating Your Environment Later</p>
+<p>Each time you open a fresh terminal window during the workshop, run <code>conda activate python_workshop</code> before running your Python scripts.</p>
+</div>
+<hr />
+<h2 id="2-install-configure-visual-studio-code-vs-code">2. Install &amp; Configure Visual Studio Code (VS Code)</h2>
+<p><strong>Visual Studio Code</strong> is a free, lightweight code editor with an integrated terminal, syntax highlighting, file previewer (for CSVs, JSONs, and saved <code>.png</code> plots), and Conda environment integration.</p>
+<p>Download the installer for your operating system from the official <a href="https://code.visualstudio.com/download">Visual Studio Code Download</a> page:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Download and run the <strong>Windows User Installer</strong> (<code>.exe</code>) on <strong>Windows itself</strong> (do not install VS Code inside Ubuntu WSL).</p>
+<ol>
+<li>Accept the license agreement and keep the default options.</li>
+<li>Ensure <strong>Add to PATH</strong> is checked before completing installation.</li>
+<li>You will connect VS Code to your Ubuntu WSL environment using the <strong>WSL</strong> extension below.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<p>Download the <code>.zip</code> archive for your Mac (<strong>Apple Silicon</strong>, <strong>Intel</strong>, or <strong>Universal</strong>).</p>
+<ol>
+<li>Unzip the downloaded file if your browser did not unzip it automatically.</li>
+<li>Drag <strong>Visual Studio Code.app</strong> into your <strong>Applications</strong> folder.</li>
+<li><em>(Optional)</em> To launch VS Code from Terminal with <code>code .</code>, open VS Code, open the Command Palette (<code>Cmd+Shift+P</code>), and run <strong>Shell Command: Install 'code' command in PATH</strong>.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<p>Download the <code>.deb</code> package (Ubuntu/Debian) or <code>.rpm</code> package (Fedora/RHEL) and install it with your system package manager (for example, <code>sudo apt install ./code_*.deb</code> on Ubuntu/Debian).</p>
+</div>
+</div>
+</div>
+<h3 id="install-recommended-extensions">Install Recommended Extensions</h3>
+<p>Open VS Code, open the <strong>Extensions</strong> panel (<code>Ctrl+Shift+X</code> on Windows/Linux, or <code>Cmd+Shift+X</code> on macOS), and install the following extensions published by <strong>Microsoft</strong>:</p>
+<ul>
+<li><strong>Python</strong> — Language support, syntax highlighting, Conda interpreter selection, and the <code>▶</code> Run button.</li>
+<li><strong>WSL</strong> <em>(Windows users only)</em> — Connects VS Code on Windows directly to your Ubuntu WSL filesystem and Conda environments.</li>
+</ul>
+<h3 id="connect-to-wsl-windows-users-only">Connect to WSL <em>(Windows Users Only)</em></h3>
+<ol>
+<li>Click the blue remote indicator button (<code>&gt;&lt;</code>) in the bottom-left corner of VS Code and select <strong>Connect to WSL</strong> (or open your Ubuntu WSL terminal in a project folder and run <code>code .</code>).</li>
+<li>Confirm the bottom-left badge now reads <strong>WSL: Ubuntu</strong>.</li>
+<li>Open <strong>Extensions</strong> (<code>Ctrl+Shift+X</code>) and, if prompted next to the <strong>Python</strong> extension, click <strong>Install in WSL: Ubuntu</strong>.</li>
+</ol>
+<h3 id="select-your-python_workshop-conda-interpreter">Select Your <code>python_workshop</code> Conda Interpreter</h3>
+<ol>
+<li>Open the Command Palette (<code>Ctrl+Shift+P</code> on Windows/Linux, or <code>Cmd+Shift+P</code> on macOS).</li>
+<li>Type and select <strong>Python: Select Interpreter</strong>.</li>
+<li>Choose the <strong><code>python_workshop</code></strong> Conda environment (for example, <code>Python 3.12.x ('python_workshop': conda)</code>).</li>
+</ol>
+<hr />
+<h2 id="3-how-we-work-in-vs-code-terminal">3. How We Work in VS Code + Terminal</h2>
+<p>Instead of running cells in a cloud notebook, here is the local workflow we will use for every lesson:</p>
+<ol>
+<li><strong>Open your project folder:</strong> Use <strong>File &gt; Open Folder...</strong> in VS Code (or run <code>code .</code> from inside your folder in the terminal) so your scripts, data files, and output plots appear in the left <strong>Explorer</strong> sidebar.</li>
+<li><strong>Create and edit <code>.py</code> scripts:</strong> Click the <strong>New File</strong> icon in the Explorer sidebar (for example, <code>hello.py</code>), write your Python code, and save (<code>Ctrl+S</code> / <code>Cmd+S</code>).</li>
+<li><strong>Open the Integrated Terminal:</strong> Press <code>Ctrl+`</code> (backtick, above <code>Tab</code>) or choose <strong>Terminal &gt; New Terminal</strong> from the top menu. Selecting the <code>python_workshop</code> interpreter above automatically activates it in <strong>newly opened</strong> integrated terminals; if you already had a terminal open beforehand, run <code>conda activate python_workshop</code> first.</li>
+<li>
+<p><strong>Run scripts:</strong> Run your file from the terminal with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>hello.py
+</code></pre></div>
+<p>Alternatively, click the <strong>Run Python File</strong> (<code>▶</code>) button in the top-right corner of the VS Code editor.
+5. <strong>Inspect files and figures:</strong> Click any <code>.csv</code>, <code>.json</code>, <code>.txt</code>, <code>.gff3</code>, or <code>.png</code> file in the VS Code <strong>Explorer</strong> sidebar to view it directly inside VS Code!</p>
+</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Quick Interactive Testing (Optional)</p>
+<p>If you want to test a one-line expression interactively, just like a single notebook cell, you can type <code>python</code> in the terminal to start Python's interactive REPL (<code>&gt;&gt;&gt;</code>), test expressions, and type <code>exit()</code> to return to bash. Or highlight code in a <code>.py</code> file and press <code>Shift+Enter</code> to run just that selection in a terminal!</p>
+</div>
+<hr />
+<h2 id="4-verify-your-setup">4. Verify Your Setup</h2>
+<p>In your VS Code integrated terminal (with <code>(python_workshop)</code> activated), run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>--version
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import numpy, pandas, matplotlib, seaborn; print(&#39;All packages ready!&#39;)&quot;</span>
+</code></pre></div>
+<p>You should see:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Python 3.12.x
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>All packages ready!
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Ready to Go!</p>
+<p>If both commands succeed without errors, your laptop is completely ready for the workshop. Continue to <a href="../workspace-setup/">1. Workspace Setup</a>.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../prerequisites/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Prerequisites">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Prerequisites
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../workspace-setup/" class="md-footer__link md-footer__link--next" aria-label="Next: 1. Workspace Setup">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                1. Workspace Setup
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 University of Nevada, Reno
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "navigation.top", "navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
