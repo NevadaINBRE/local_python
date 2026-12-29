@@ -1,0 +1,55 @@
+site_name: Nevada Bioinformatics Center - Local Python Workshop
+site_url: https://nevadainbre.github.io/local_python/
+
+repo_name: NevadaINBRE/local_python
+repo_url: https://github.com/NevadaINBRE/local_python
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  logo: images/university-logo.svg
+  favicon: images/university-logo.svg
+  palette:
+    primary: custom
+    accent: blue
+  features:
+    - content.code.copy
+    - content.code.annotate
+    - navigation.top
+    - navigation.footer
+
+copyright: Copyright &copy; 2026 University of Nevada, Reno
+
+extra_css:
+  - stylesheets/custom.css
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+
+extra:
+  version:
+    provider: mike
+
+nav:
+  - Welcome: index.md
+  - Prerequisites: prerequisites.md
+  - Software Installation: installation.md
+  - 1. Workspace Setup: workspace-setup.md
+  - 2. Conditionals & Logic: conditionals.md
+  - 3. Loops & Comprehensions: loops.md
+  - 4. Functions: functions.md
+  - 5. Dictionaries & Lambdas: dictionaries.md
+  - 6. Data Exploration with Pandas: pandas-exploration.md
+  - 7. Plotting with Matplotlib: plotting-matplotlib.md
+  - 8. Plotting with Seaborn: plotting-seaborn.md
+  - 9. Reading & Writing Files: file-io.md
+  - 10. Building a GFF3 Parser: gff3-parser.md
+  - Extras (NumPy Axes & Broadcasting): extras.md
+  - Python Quick Reference: cheat-sheet.md
+  - Workshop Wrap-up: wrapup.md
